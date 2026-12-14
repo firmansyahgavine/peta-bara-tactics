@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Bara — Lantern Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="lantern" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>PETA BARA</h1>
+      <p>Lantern Tactics — hold the river crossing until dawn</p>
+    </div>
+  </div>
+  <div class="top-stats">
+    <div><label>Round</label><strong id="roundLabel">1 / 12</strong></div>
+    <div><label>Phase</label><strong id="phaseLabel">Your move</strong></div>
+    <div><label>Embers</label><strong id="emberLabel">0</strong></div>
+    <button id="soundBtn" class="ghost" type="button">Sound: on</button>
+    <button id="restartBtn" class="ghost" type="button">Restart</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-wrap" aria-label="Battle map">
+    <div id="board" class="board" role="grid" aria-label="10 by 8 tactics grid"></div>
+    <div id="banner" class="banner hidden"></div>
+    <div class="legend">
+      <span><i class="sw forest"></i>Forest: cover, slow</span>
+      <span><i class="sw hill"></i>Hill: +range for archers</span>
+      <span><i class="sw river"></i>River: blocks</span>
+      <span><i class="sw bridge"></i>Bridge: the crossing</span>
+      <span><i class="sw ember"></i>Ember shrine: +power</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel turn-panel">
+      <h2>Turn order</h2>
+      <ol id="turnOrder" class="turn-order"></ol>
+    </section>
+
+    <section class="panel" id="unitPanel">
+      <h2 id="unitName">Choose a lantern-bearer</h2>
+      <p id="unitRole" class="muted">Click a blue unit. Blue tiles are moves, red rings are targets in range. Terrain changes both.</p>
+      <div id="unitStats" class="stats"></div>
+      <div id="preview" class="preview">Damage preview appears here before you commit — no blind swings.</div>
+      <div class="actions">
+        <button id="abilityBtn" type="button" disabled>Ability</button>
+        <button id="waitBtn" type="button" disabled>Wait</button>
+        <button id="endTurnBtn" type="button">End turn ▸</button>
+      </div>
+      <p class="keys">Keys: <b>Tab</b> next unit · <b>E</b> end turn · <b>Q</b> ability · <b>Esc</b> deselect · arrows move cursor, <b>Enter</b> confirm</p>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Battle log</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  Objective: defeat all 5 ash-raiders before round 12 ends. If every lantern-bearer falls, the crossing goes dark.
+  Standing on an ember shrine at the start of your turn grants +2 power for that turn.
+</footer>
+
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
